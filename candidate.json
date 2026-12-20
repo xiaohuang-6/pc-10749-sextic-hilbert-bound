@@ -1,0 +1,61 @@
+{
+  "problem": "PC-010749",
+  "title": "Exact maxima and arrangements of planar polynomial limit cycles",
+  "claim": "partial_result",
+  "result_summary": "For every integer n >= 108, putting k = floor(n/108), there exists a real planar polynomial vector field of exact degree n with at least N(n) = (12k^2 - 1)(8424k^4 - 2) nested hyperbolic limit cycles meeting a common open vertical ray transversely in single points with a real analytic first-return map across the closed segment between the extreme intersections. In particular, liminf_{n->inf} H(n)/n^6 >= 13/204073344 (> 6.3702587e-8), improving the prior Lean-verified bound 29^(-6) by the exact factor 7732703173/204073344 (> 37.89178449) and strictly dominating N_old(n) for every n >= 108.",
+  "novel_ingredients": [
+    "Decoupled pole-pair count m and infinity-pole order M with odd excursion exponent K = Mq - 1 (exact trace degree deg P_K <= q)",
+    "Non-even sign polynomial W(t) of exact degree 4m + M - 7 with complete proof of the 4m + M - 6 strictly separated sign clusters",
+    "Degree-(q+4) rational turn perturbation S_R(t)/E(t)^2 with S_R(0) = 0, canceling E^2 from the clearing factor and halving the turn numerator degree via generic linear perturbation g_c(t) = g(t) + ct, S_{2m+M} monodromy, Laurent-series elimination modulo span{E^2, N_c*E, N_c^2}, and generalized Vandermonde invertibility",
+    "Sharp Newton-polygon degree balancing under the polynomial shear (x, y) = (t, t^b + kappa z) with (b, m, M, q) = (6k, 12k^2, 54k^2, 156k^2), achieving exact degree n for all n >= 108"
+  ],
+  "certified_bounds": {
+    "liminf_H_over_n6_exact": "13/204073344",
+    "liminf_H_over_n6_floor_15": "0.000000063702587",
+    "liminf_H_over_n6_ceil_15": "0.000000063702588",
+    "effective_base_ceil_8": "15.82366773",
+    "prior_liminf_exact": "1/594823321",
+    "prior_liminf_ceil_15": "0.000000001681172",
+    "improvement_factor_exact": "7732703173/204073344",
+    "improvement_factor_floor_8": "37.89178449",
+    "N_108": 92642,
+    "N_old_108": 48,
+    "first_n_gt_n4": 3996,
+    "template_analytical_opt_floor_15": "6.3730127E-8",
+    "template_analytical_opt_ceil_15": "6.3730128E-8",
+    "template_efficiency_floor_6": "0.999567"
+  },
+  "limitations": [
+    "Provides lower bounds only; no upper bound on H(n) is proved.",
+    "Does not improve small-degree lower bounds (n < 108).",
+    "Parameters after k (lambda, c, R, eps, d, kappa) are chosen existentially without explicit coefficient-size bounds.",
+    "Unlocalized turn perturbation variant (Remark 2 of proof.md) is not claimed as proved."
+  ],
+  "prior_issue_check": {
+    "pc_10749_matches": 0,
+    "pc_010749_matches": 0,
+    "commons_contributions_matches": 0,
+    "related_issues_checked": [
+      "#2038 (PC-001138: quantitative upper bound for fast hyperbolic cycles on a compact convex body; unrelated scope)",
+      "#2431 (PC-90157: fermionic reduced density matrices; keyword match only)"
+    ]
+  },
+  "files": [
+    "README.md",
+    "proof.md",
+    "verify.py",
+    "check_output.txt",
+    "candidate.json",
+    "log.md"
+  ],
+  "verification_command": "python3 -B verify.py",
+  "verification_status": "PASS",
+  "sources": [
+    "https://arxiv.org/html/2612.01169v1",
+    "https://github.com/agerko1729/hilbert-16-sextic",
+    "https://export.arxiv.org/abs/2612.15971",
+    "https://export.arxiv.org/abs/2611.37789",
+    "https://export.arxiv.org/abs/2407.13465",
+    "https://export.arxiv.org/abs/2411.09594"
+  ]
+}
