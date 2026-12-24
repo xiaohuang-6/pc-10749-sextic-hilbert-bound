@@ -140,7 +140,7 @@ def check_degrees() -> dict:
             return (deg_t + b * b * deg_z) // b
 
         u1_fl = max(
-            fl_phi(2 * deg_E, 2 + 2 + 2 + 2 + 1) if 2 * deg_W <= 2 * b * b else fl_phi(2 * deg_E + 2 * deg_W, 2 + 2 + 2 + 1),
+            fl_phi(2 * deg_E, 2 + 2 + 2 + 2 + 2 + 1) if 2 * deg_W <= 2 * b * b else fl_phi(2 * deg_E + 2 * deg_W, 2 + 2 + 2 + 2 + 1),
             fl_phi(deg_Ug + 3 + 2 * deg_W, 2 + 1 + 2),
             fl_phi(2 * deg_E + 2 * deg_W + 2, 2 + 2 + 2 + 2),
             fl_phi(2 * deg_W + deg_SR, 2 + 2 + 2),
@@ -474,6 +474,8 @@ def check_turn_rational_approx() -> dict:
 
     c0_errs = []
     c1_errs = []
+    c0_uppers = []
+    c1_uppers = []
     for R_int in [100, 1000, 10000]:
         R = arb(R_int)
         Amat = arb_mat([[basis_val(j, s, R) for j in cols] for s in nodes])
@@ -483,6 +485,8 @@ def check_turn_rational_approx() -> dict:
         e1 = max(abs(sum(coeff[i, 0] * basis_der(cols[i], s, R) for i in range(q + 1)) - target_p(s)) for s in test_pts)
         c0_errs.append(float(e0.upper().str(10, radius=False)))
         c1_errs.append(float(e1.upper().str(10, radius=False)))
+        c0_uppers.append(e0.upper())
+        c1_uppers.append(e1.upper())
 
     # Confirm O(1/R) decay: each 10x increase in R cuts both C^0 and C^1 errors by ~10x (between 9x and 11x)
     assert 9.0 < c0_errs[0] / c0_errs[1] < 11.0
@@ -490,11 +494,22 @@ def check_turn_rational_approx() -> dict:
     assert 9.0 < c1_errs[0] / c1_errs[1] < 11.0
     assert 9.0 < c1_errs[1] / c1_errs[2] < 11.0
     ctx.dps = 80
+    def _fmt_ceil_sci(arf_hi) -> str:
+        from decimal import Decimal, ROUND_CEILING
+        m, e = arf_hi.man_exp()
+        m, e = int(m), int(e)
+        if m == 0:
+            return "0"
+        d_exact = Decimal(m) * (Decimal(2) ** e) if e >= 0 else Decimal(m) / (Decimal(2) ** (-e))
+        exp = d_exact.adjusted()
+        q_step = Decimal(f"1e{exp - 3}")
+        return f"{d_exact.quantize(q_step, rounding=ROUND_CEILING):.3e}"
+
     return {
         "m": m, "M": M, "q": q, "cols": cols,
         "R_values": [100, 1000, 10000],
-        "C0_error_upper": [f"{x:.3e}" for x in c0_errs],
-        "C1_error_upper": [f"{x:.3e}" for x in c1_errs],
+        "C0_error_upper": [_fmt_ceil_sci(x) for x in c0_uppers],
+        "C1_error_upper": [_fmt_ceil_sci(x) for x in c1_uppers],
         "C0_decay_factors": [round(c0_errs[0] / c0_errs[1], 3), round(c0_errs[1] / c0_errs[2], 3)],
         "C1_decay_factors": [round(c1_errs[0] / c1_errs[1], 3), round(c1_errs[1] / c1_errs[2], 3)],
     }
